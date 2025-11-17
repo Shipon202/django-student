@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Welcome to Rahim</h1>
+    <p>Name: {{ user.name }}</p>
+    <p>Age: {{ user.age }}</p>
+    {% if user.age > 20 %}
+      <h2>you are able for voting</h2>
+    {% else %}
+      <h2>you are not  for voting</h2>
+    {% endif %}
+      <table border=1>
+        <tr> 
+          <th>Id</th>              
+          <th>Subject Name</th>              
+          <th>Marks</th>              
+          <th>Grade</th>              
+        </tr>
+        {% for subject in marks %}
+          <tr>
+            <td>{{ subject.id }}</td>
+            <td>{{ subject.subject }}</td>
+            <td>{{ subject.marks }}</td>
+            <td>
+              {% if subject.marks >= 90 %}
+              A++
+              {% elif subject.marks >= 80 %}
+              A+
+              {% elif subject.marks >= 70 %}
+              A
+              {% else %}
+              F
+              {% endif %}
+             </td>
+
+          </tr>
+        {% endfor %}
+    </table>
+  </body>
+</html>
